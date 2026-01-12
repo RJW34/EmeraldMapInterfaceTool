@@ -1,0 +1,227 @@
+{
+  "$schema": "../route-schema.json",
+  "id": "intro",
+  "name": "New Game to Starter Pokemon",
+  "description": "Complete intro sequence from title screen to receiving starter Pokemon",
+  "phase": 4,
+  "prerequisites": [],
+  
+  "checkpoints": [
+    {
+      "id": "title-screen",
+      "description": "At title screen",
+      "memoryChecks": [],
+      "position": null
+    },
+    {
+      "id": "options-set",
+      "description": "Text speed set to FAST",
+      "memoryChecks": [],
+      "position": null
+    },
+    {
+      "id": "new-game-started",
+      "description": "New game sequence begun",
+      "memoryChecks": [],
+      "position": null
+    },
+    {
+      "id": "in-truck",
+      "description": "Player inside moving truck",
+      "memoryChecks": [
+        { "type": "map", "expected": [25, 40] }
+      ],
+      "position": { "x": 3, "y": 3 }
+    },
+    {
+      "id": "littleroot-arrival",
+      "description": "Arrived in Littleroot Town",
+      "memoryChecks": [
+        { "type": "map", "expected": [1, 0] }
+      ],
+      "position": { "x": 5, "y": 8 }
+    },
+    {
+      "id": "house-1f-entry",
+      "description": "Entered player house 1F",
+      "memoryChecks": [
+        { "type": "map", "expected": [25, 5] }
+      ],
+      "position": null
+    },
+    {
+      "id": "house-2f-clock",
+      "description": "On 2F, at clock",
+      "memoryChecks": [
+        { "type": "map", "expected": [25, 6] },
+        { "type": "flag", "flag": "0x895", "expected": true }
+      ],
+      "position": { "x": 1, "y": 2 }
+    },
+    {
+      "id": "house-exit",
+      "description": "Exited player house",
+      "memoryChecks": [
+        { "type": "map", "expected": [1, 0] }
+      ],
+      "position": null
+    },
+    {
+      "id": "route-101",
+      "description": "Entered Route 101",
+      "memoryChecks": [
+        { "type": "map", "expected": [25, 16] }
+      ],
+      "position": null
+    },
+    {
+      "id": "starter-received",
+      "description": "Received starter Pokemon",
+      "memoryChecks": [
+        { "type": "partyCount", "min": 1 },
+        { "type": "flag", "flag": "0x860", "expected": true }
+      ],
+      "position": null
+    }
+  ],
+  
+  "steps": [
+    {
+      "type": "menu",
+      "description": "Navigate title screen to OPTIONS",
+      "inputs": [
+        { "button": "A", "hold": 6, "comment": "Skip intro logos" },
+        { "wait": 30 },
+        { "button": "A", "hold": 6 },
+        { "wait": 30 },
+        { "button": "Down", "hold": 6, "comment": "Select OPTIONS" },
+        { "button": "A", "hold": 6 }
+      ]
+    },
+    {
+      "type": "menu",
+      "description": "Set text speed to FAST",
+      "inputs": [
+        { "button": "Right", "hold": 6, "comment": "Change MID to FAST" },
+        { "button": "B", "hold": 6, "comment": "Exit OPTIONS" }
+      ]
+    },
+    {
+      "type": "menu",
+      "description": "Select NEW GAME",
+      "inputs": [
+        { "button": "Up", "hold": 6 },
+        { "button": "A", "hold": 6 }
+      ]
+    },
+    {
+      "type": "interact",
+      "description": "Complete Birch intro dialogue",
+      "inputs": [
+        { "repeat": 20, "button": "A", "hold": 6, "wait": 10 }
+      ]
+    },
+    {
+      "type": "menu",
+      "description": "Select gender (Boy)",
+      "inputs": [
+        { "button": "A", "hold": 6 }
+      ]
+    },
+    {
+      "type": "menu",
+      "description": "Confirm default name",
+      "inputs": [
+        { "button": "A", "hold": 6 },
+        { "wait": 30 },
+        { "button": "A", "hold": 6 }
+      ]
+    },
+    {
+      "type": "interact",
+      "description": "Complete remaining intro dialogue",
+      "inputs": [
+        { "repeat": 30, "button": "A", "hold": 6, "wait": 10 }
+      ]
+    },
+    {
+      "type": "navigate",
+      "description": "Exit truck",
+      "checkpoint": "littleroot-arrival",
+      "inputs": [
+        { "wait": 30 },
+        { "button": "Down", "hold": 16 },
+        { "button": "Down", "hold": 16 }
+      ]
+    },
+    {
+      "type": "interact",
+      "description": "Mom dialogue outside",
+      "inputs": [
+        { "repeat": 10, "button": "A", "hold": 6, "wait": 10 }
+      ]
+    },
+    {
+      "type": "navigate",
+      "description": "Enter house",
+      "checkpoint": "house-1f-entry",
+      "inputs": [
+        { "button": "Up", "hold": 16, "repeat": 5 }
+      ]
+    },
+    {
+      "type": "navigate",
+      "description": "Go upstairs to 2F",
+      "inputs": [
+        { "button": "Up", "hold": 16, "repeat": 3 }
+      ]
+    },
+    {
+      "type": "interact",
+      "description": "Set clock",
+      "checkpoint": "house-2f-clock",
+      "inputs": [
+        { "button": "Left", "hold": 16, "repeat": 2 },
+        { "button": "Up", "hold": 6 },
+        { "button": "A", "hold": 6 },
+        { "repeat": 10, "button": "A", "hold": 6, "wait": 10 }
+      ]
+    },
+    {
+      "type": "navigate",
+      "description": "Go downstairs and exit house",
+      "checkpoint": "house-exit",
+      "inputs": [
+        { "button": "Down", "hold": 16, "repeat": 5 },
+        { "button": "Down", "hold": 16, "repeat": 6 }
+      ]
+    },
+    {
+      "type": "interact",
+      "description": "TV cutscene and mom dialogue",
+      "inputs": [
+        { "repeat": 15, "button": "A", "hold": 6, "wait": 10 }
+      ]
+    },
+    {
+      "type": "navigate",
+      "description": "Go to Route 101",
+      "checkpoint": "route-101",
+      "inputs": [
+        { "button": "Up", "hold": 16, "repeat": 10 }
+      ]
+    },
+    {
+      "type": "interact",
+      "description": "Birch encounter and starter selection",
+      "checkpoint": "starter-received",
+      "inputs": [
+        { "repeat": 30, "button": "A", "hold": 6, "wait": 10 }
+      ]
+    }
+  ],
+  
+  "completionItems": [
+    "intro-complete"
+  ]
+}

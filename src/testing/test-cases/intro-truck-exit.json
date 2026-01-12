@@ -1,0 +1,94 @@
+{
+  "$schema": "../../test-case-schema.json",
+  "id": "intro-truck-exit",
+  "name": "Truck Exit Transition",
+  "description": "Verify player correctly exits moving truck and arrives in Littleroot Town",
+  "category": "intro",
+  "phase": 4,
+  "priority": "high",
+  
+  "preconditions": {
+    "description": "Player is inside the moving truck after new game sequence",
+    "saveState": null,
+    "map": { "group": 25, "num": 40 },
+    "position": { "x": 3, "y": 3 },
+    "requiredFlags": [],
+    "partyCount": 0
+  },
+  
+  "steps": [
+    {
+      "id": 1,
+      "action": "wait",
+      "ticks": 30,
+      "description": "Wait for truck animation to complete"
+    },
+    {
+      "id": 2,
+      "action": "press",
+      "button": "Down",
+      "hold": 16,
+      "description": "Move toward truck exit"
+    },
+    {
+      "id": 3,
+      "action": "wait",
+      "ticks": 30,
+      "description": "Wait for movement"
+    },
+    {
+      "id": 4,
+      "action": "press",
+      "button": "Down",
+      "hold": 16,
+      "description": "Continue toward exit"
+    },
+    {
+      "id": 5,
+      "action": "wait",
+      "ticks": 60,
+      "description": "Wait for map transition"
+    }
+  ],
+  
+  "assertions": [
+    {
+      "id": "map-check",
+      "type": "map",
+      "expected": { "group": 1, "num": 0 },
+      "description": "Player should be in Littleroot Town"
+    },
+    {
+      "id": "position-check",
+      "type": "position",
+      "x": { "min": 5, "max": 8 },
+      "y": { "min": 6, "max": 9 },
+      "description": "Player should be near truck/house area"
+    },
+    {
+      "id": "no-battle",
+      "type": "state",
+      "expected": "overworld",
+      "description": "Should not be in battle or menu"
+    }
+  ],
+  
+  "timeout": 5000,
+  "retries": 0,
+  
+  "knownIssues": [
+    {
+      "id": "state-bounce",
+      "description": "Map ID briefly shows (25, 9) during transition",
+      "resolution": "GBOperatorHelper commit bb17e66 adds debouncing"
+    }
+  ],
+  
+  "relatedCode": [
+    {
+      "file": "GBOperatorHelper/src/games/pokemon_gen3/intro_handler.py",
+      "lines": "711-775",
+      "functions": ["_handle_in_truck", "_handle_exiting_truck"]
+    }
+  ]
+}

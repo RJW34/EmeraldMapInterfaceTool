@@ -1,0 +1,110 @@
+{
+  "$schema": "./memory-schema.json",
+  "game": "Pokemon Emerald",
+  "version": "US",
+  "gameCode": "BPEE",
+  "source": "GBOperatorHelper/src/games/pokemon_gen3/memory_map.py",
+  "lastSync": "2025-12-31",
+  
+  "staticPointers": {
+    "GAME_CODE": {
+      "address": "0x080000AC",
+      "size": 4,
+      "description": "ROM header game code (ASCII: BPEE)"
+    },
+    "SAVE_BLOCK_1_PTR": {
+      "address": "0x03005D8C",
+      "size": 4,
+      "description": "Pointer to Save Block 1 (player data, position, party)"
+    },
+    "SAVE_BLOCK_2_PTR": {
+      "address": "0x03005D90",
+      "size": 4,
+      "description": "Pointer to Save Block 2 (pokedex, options, stats)"
+    },
+    "POKEMON_STORAGE_PTR": {
+      "address": "0x03005D94",
+      "size": 4,
+      "description": "Pointer to PC box storage"
+    }
+  },
+  
+  "saveBlock1Offsets": {
+    "PLAYER_X": { "offset": "0x0", "size": 2, "description": "Player X coordinate" },
+    "PLAYER_Y": { "offset": "0x2", "size": 2, "description": "Player Y coordinate" },
+    "MAP_GROUP": { "offset": "0x4", "size": 1, "description": "Current map group" },
+    "MAP_NUM": { "offset": "0x5", "size": 1, "description": "Current map number" },
+    "PARTY_COUNT": { "offset": "0x234", "size": 1, "description": "Number of Pokemon in party (0-6)" },
+    "PARTY_DATA": { "offset": "0x238", "size": 600, "description": "Party Pokemon data (6 x 100 bytes)" },
+    "MONEY": { "offset": "0x0490", "size": 4, "description": "Player money (encrypted)" },
+    "SECURITY_KEY": { "offset": "0x0AF8", "size": 4, "description": "XOR key for money/coins" },
+    "COINS": { "offset": "0x0494", "size": 2, "description": "Game Corner coins (encrypted)" },
+    "EVENT_FLAGS": { "offset": "0x1270", "size": 300, "description": "Event flags bitfield" }
+  },
+  
+  "saveBlock2Offsets": {
+    "PLAYER_NAME": { "offset": "0x0", "size": 8, "description": "Player name" },
+    "PLAYER_GENDER": { "offset": "0x8", "size": 1, "description": "0=male, 1=female" },
+    "PLAYER_ID": { "offset": "0xA", "size": 4, "description": "Trainer ID" },
+    "PLAY_TIME": { "offset": "0xE", "size": 5, "description": "Play time (hours, mins, secs, frames)" },
+    "POKEDEX_OWNED": { "offset": "0x28", "size": 52, "description": "Pokedex owned flags" },
+    "POKEDEX_SEEN": { "offset": "0x5C", "size": 52, "description": "Pokedex seen flags" }
+  },
+  
+  "eventFlags": {
+    "BADGE_1_STONE": { "flag": "0x807", "description": "Roxanne badge (Rustboro)" },
+    "BADGE_2_KNUCKLE": { "flag": "0x808", "description": "Brawly badge (Dewford)" },
+    "BADGE_3_DYNAMO": { "flag": "0x809", "description": "Wattson badge (Mauville)" },
+    "BADGE_4_HEAT": { "flag": "0x80A", "description": "Flannery badge (Lavaridge)" },
+    "BADGE_5_BALANCE": { "flag": "0x80B", "description": "Norman badge (Petalburg)" },
+    "BADGE_6_FEATHER": { "flag": "0x80C", "description": "Winona badge (Fortree)" },
+    "BADGE_7_MIND": { "flag": "0x80D", "description": "Tate & Liza badge (Mossdeep)" },
+    "BADGE_8_RAIN": { "flag": "0x80E", "description": "Wallace badge (Sootopolis)" },
+    "FLAG_SYS_POKEMON_GET": { "flag": "0x860", "description": "Has received first Pokemon" },
+    "FLAG_SYS_POKEDEX_GET": { "flag": "0x861", "description": "Has received Pokedex" },
+    "FLAG_SYS_POKENAV_GET": { "flag": "0x862", "description": "Has received PokeNav" },
+    "FLAG_DEFEATED_ELITE_FOUR": { "flag": "0x864", "description": "Beat Elite Four" },
+    "FLAG_SYS_CLOCK_SET": { "flag": "0x895", "description": "Clock has been set" }
+  },
+  
+  "battleRam": {
+    "BATTLE_TYPE_FLAGS": { "address": "0x02022FEC", "size": 4, "description": "Battle type bitfield" },
+    "BATTLE_OUTCOME": { "address": "0x02022B50", "size": 1, "description": "Battle outcome (0=ongoing)" },
+    "BATTLE_MONS": { "address": "0x02024084", "size": 352, "description": "Battle mon structs (4 x 88 bytes)" },
+    "BATTLE_WEATHER": { "address": "0x02024DB8", "size": 2, "description": "Current battle weather" }
+  },
+  
+  "battleTypeFlags": {
+    "DOUBLE": "0x0001",
+    "LINK": "0x0002",
+    "WILD": "0x0004",
+    "TRAINER": "0x0008",
+    "FIRST_BATTLE": "0x0010",
+    "SAFARI": "0x0080",
+    "BATTLE_TOWER": "0x0200",
+    "ROAMER": "0x1000",
+    "LEGENDARY": "0x2000"
+  },
+  
+  "maps": {
+    "LITTLEROOT_TOWN": { "group": 1, "num": 0 },
+    "OLDALE_TOWN": { "group": 1, "num": 1 },
+    "PETALBURG_CITY": { "group": 0, "num": 0 },
+    "RUSTBORO_CITY": { "group": 0, "num": 3 },
+    "ROUTE_101": { "group": 25, "num": 16 },
+    "ROUTE_102": { "group": 25, "num": 17 },
+    "INSIDE_TRUCK": { "group": 25, "num": 40 },
+    "PLAYER_HOUSE_1F": { "group": 25, "num": 5 },
+    "PLAYER_HOUSE_2F": { "group": 25, "num": 6 }
+  },
+  
+  "pokemonStructOffsets": {
+    "PERSONALITY": { "offset": "0x0", "size": 4 },
+    "OT_ID": { "offset": "0x4", "size": 4 },
+    "NICKNAME": { "offset": "0x8", "size": 10 },
+    "STATUS": { "offset": "0x50", "size": 4 },
+    "LEVEL": { "offset": "0x54", "size": 1 },
+    "CURRENT_HP": { "offset": "0x56", "size": 2 },
+    "MAX_HP": { "offset": "0x58", "size": 2 }
+  }
+}

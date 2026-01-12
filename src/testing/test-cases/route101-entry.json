@@ -1,0 +1,60 @@
+{
+  "$schema": "../../test-case-schema.json",
+  "id": "route101-entry",
+  "name": "Route 101 Entry",
+  "description": "Verify player correctly enters Route 101 from Littleroot Town",
+  "category": "intro",
+  "phase": 4,
+  "priority": "medium",
+  
+  "preconditions": {
+    "description": "Player has starter Pokemon and is in Littleroot Town",
+    "saveState": null,
+    "map": { "group": 1, "num": 0 },
+    "position": { "x": 6, "y": 0 },
+    "requiredFlags": ["0x860"],
+    "partyCount": 1
+  },
+  
+  "steps": [
+    {
+      "id": 1,
+      "action": "press",
+      "button": "Up",
+      "hold": 16,
+      "description": "Walk north toward Route 101"
+    },
+    {
+      "id": 2,
+      "action": "wait",
+      "ticks": 30,
+      "description": "Wait for map transition"
+    }
+  ],
+  
+  "assertions": [
+    {
+      "id": "map-check",
+      "type": "map",
+      "expected": { "group": 25, "num": 16 },
+      "description": "Player should be on Route 101"
+    },
+    {
+      "id": "party-check",
+      "type": "partyCount",
+      "min": 1,
+      "description": "Player should still have starter Pokemon"
+    }
+  ],
+  
+  "timeout": 3000,
+  "retries": 0,
+  
+  "relatedCode": [
+    {
+      "file": "GBOperatorHelper/src/games/pokemon_gen3/intro_handler.py",
+      "lines": "950-1000",
+      "functions": ["_handle_in_littleroot"]
+    }
+  ]
+}

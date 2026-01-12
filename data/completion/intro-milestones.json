@@ -1,0 +1,103 @@
+{
+  "$schema": "../completion-schema.json",
+  "category": "intro-milestones",
+  "description": "Pokemon Emerald Introduction Sequence Milestones",
+  "totalItems": 12,
+  "items": [
+    {
+      "id": "options-set",
+      "name": "Options Configured",
+      "description": "Text speed set to FAST in OPTIONS menu",
+      "phase": 4,
+      "automationStatus": "verified",
+      "relatedCode": "GBOperatorHelper/intro_handler.py:_handle_title_screen"
+    },
+    {
+      "id": "new-game-started",
+      "name": "New Game Started",
+      "description": "Selected NEW GAME from title menu",
+      "phase": 4,
+      "automationStatus": "verified"
+    },
+    {
+      "id": "gender-selected",
+      "name": "Gender Selected",
+      "description": "Player gender chosen (Boy/Girl)",
+      "phase": 4,
+      "automationStatus": "verified"
+    },
+    {
+      "id": "name-confirmed",
+      "name": "Name Confirmed",
+      "description": "Player name set (default or custom)",
+      "phase": 4,
+      "automationStatus": "verified"
+    },
+    {
+      "id": "truck-exit",
+      "name": "Truck Exit",
+      "description": "Exited moving truck into Littleroot Town",
+      "flagId": null,
+      "memoryCheck": {"map": [1, 0]},
+      "phase": 4,
+      "automationStatus": "verified",
+      "relatedCode": "GBOperatorHelper/intro_handler.py:_handle_in_truck"
+    },
+    {
+      "id": "clock-set",
+      "name": "Clock Set",
+      "description": "Set the wall clock in player room",
+      "flagId": "0x895",
+      "phase": 4,
+      "automationStatus": "in-progress",
+      "relatedCode": "GBOperatorHelper/intro_handler.py:_handle_inside_house"
+    },
+    {
+      "id": "house-exit",
+      "name": "House Exit",
+      "description": "Exited player house to Littleroot Town",
+      "phase": 4,
+      "automationStatus": "in-progress"
+    },
+    {
+      "id": "route-101-enter",
+      "name": "Route 101 Entry",
+      "description": "Entered Route 101 from Littleroot Town",
+      "memoryCheck": {"map": [25, 16]},
+      "phase": 4,
+      "automationStatus": "not-started"
+    },
+    {
+      "id": "birch-rescue",
+      "name": "Birch Rescue",
+      "description": "Encountered Prof. Birch being attacked",
+      "phase": 4,
+      "automationStatus": "not-started"
+    },
+    {
+      "id": "starter-received",
+      "name": "Starter Pokemon",
+      "description": "Received starter Pokemon (Treecko/Torchic/Mudkip)",
+      "flagId": "0x860",
+      "memoryCheck": {"partyCount": {"min": 1}},
+      "phase": 4,
+      "automationStatus": "not-started",
+      "completionItems": ["pokemon-treecko", "pokemon-torchic", "pokemon-mudkip"]
+    },
+    {
+      "id": "rival-battle-1",
+      "name": "First Rival Battle",
+      "description": "Defeated rival May/Brendan on Route 103",
+      "phase": 4,
+      "automationStatus": "not-started"
+    },
+    {
+      "id": "pokedex-received",
+      "name": "Pokedex Received",
+      "description": "Received Pokedex from Prof. Birch",
+      "flagId": "0x861",
+      "phase": 4,
+      "automationStatus": "not-started"
+    }
+  ]
+}

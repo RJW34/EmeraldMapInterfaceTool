@@ -1,0 +1,38 @@
+{
+  "name": "emerald-map-interface-tool",
+  "version": "1.0.0",
+  "description": "Companion tool for GBOperatorHelper - 100% completion tracking, Lua generation, and testing infrastructure",
+  "main": "src/cli/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/cli/index.js",
+    "status": "node src/cli/index.js status",
+    "progress": "node src/cli/index.js progress",
+    "generate-lua": "node src/cli/index.js generate-lua",
+    "test": "node --test",
+    "lint": "eslint src/"
+  },
+  "bin": {
+    "emerald-tool": "src/cli/index.js"
+  },
+  "keywords": [
+    "pokemon",
+    "emerald",
+    "automation",
+    "lua",
+    "testing",
+    "completion"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^11.1.0",
+    "chalk": "^5.3.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.56.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "../route-schema.json",
+  "id": "route101",
+  "name": "Route 101 to Oldale Town",
+  "description": "Navigate Route 101 after receiving starter, reach Oldale Town",
+  "phase": 4,
+  "prerequisites": ["intro"],
+  
+  "checkpoints": [
+    {
+      "id": "route101-entry",
+      "description": "At Route 101 south entrance",
+      "memoryChecks": [
+        { "type": "map", "expected": [25, 16] }
+      ],
+      "position": { "x": 7, "y": 17 }
+    },
+    {
+      "id": "route101-mid",
+      "description": "Middle of Route 101",
+      "memoryChecks": [
+        { "type": "map", "expected": [25, 16] }
+      ],
+      "position": null
+    },
+    {
+      "id": "oldale-entry",
+      "description": "Entered Oldale Town",
+      "memoryChecks": [
+        { "type": "map", "expected": [1, 1] }
+      ],
+      "position": null
+    }
+  ],
+  
+  "steps": [
+    {
+      "type": "navigate",
+      "description": "Walk north through Route 101",
+      "checkpoint": "route101-mid",
+      "inputs": [
+        { "button": "Up", "hold": 16, "repeat": 10 }
+      ]
+    },
+    {
+      "type": "battle",
+      "description": "Potential wild encounter (handle if occurs)",
+      "inputs": [
+        { "wait": 30 }
+      ]
+    },
+    {
+      "type": "navigate",
+      "description": "Continue north to Oldale Town",
+      "checkpoint": "oldale-entry",
+      "inputs": [
+        { "button": "Up", "hold": 16, "repeat": 15 }
+      ]
+    },
+    {
+      "type": "interact",
+      "description": "Pokemon Center tutorial NPC (if applicable)",
+      "inputs": [
+        { "repeat": 5, "button": "A", "hold": 6, "wait": 10 }
+      ]
+    }
+  ],
+  
+  "completionItems": [
+    "route101-traversed",
+    "oldale-reached"
+  ],
+  
+  "notes": [
+    "Wild Pokemon may appear - bot needs battle handling",
+    "First visit triggers tutorial NPC near Pokemon Center"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "../completion-schema.json",
+  "category": "badges",
+  "description": "Pokemon Emerald Gym Badges",
+  "totalItems": 8,
+  "items": [
+    {
+      "id": "badge-1-stone",
+      "name": "Stone Badge",
+      "gym": "Rustboro City Gym",
+      "leader": "Roxanne",
+      "type": "Rock",
+      "flagId": "0x807",
+      "prerequisites": ["starter-received"],
+      "phase": 5,
+      "automationStatus": "not-started"
+    },
+    {
+      "id": "badge-2-knuckle",
+      "name": "Knuckle Badge",
+      "gym": "Dewford Town Gym",
+      "leader": "Brawly",
+      "type": "Fighting",
+      "flagId": "0x808",
+      "prerequisites": ["badge-1-stone"],
+      "phase": 6,
+      "automationStatus": "not-started"
+    },
+    {
+      "id": "badge-3-dynamo",
+      "name": "Dynamo Badge",
+      "gym": "Mauville City Gym",
+      "leader": "Wattson",
+      "type": "Electric",
+      "flagId": "0x809",
+      "prerequisites": ["badge-2-knuckle"],
+      "phase": 6,
+      "automationStatus": "not-started"
+    },
+    {
+      "id": "badge-4-heat",
+      "name": "Heat Badge",
+      "gym": "Lavaridge Town Gym",
+      "leader": "Flannery",
+      "type": "Fire",
+      "flagId": "0x80A",
+      "prerequisites": ["badge-3-dynamo"],
+      "phase": 6,
+      "automationStatus": "not-started"
+    },
+    {
+      "id": "badge-5-balance",
+      "name": "Balance Badge",
+      "gym": "Petalburg City Gym",
+      "leader": "Norman",
+      "type": "Normal",
+      "flagId": "0x80B",
+      "prerequisites": ["badge-4-heat"],
+      "phase": 6,
+      "automationStatus": "not-started"
+    },
+    {
+      "id": "badge-6-feather",
+      "name": "Feather Badge",
+      "gym": "Fortree City Gym",
+      "leader": "Winona",
+      "type": "Flying",
+      "flagId": "0x80C",
+      "prerequisites": ["badge-5-balance"],
+      "phase": 6,
+      "automationStatus": "not-started"
+    },
+    {
+      "id": "badge-7-mind",
+      "name": "Mind Badge",
+      "gym": "Mossdeep City Gym",
+      "leader": "Tate & Liza",
+      "type": "Psychic",
+      "flagId": "0x80D",
+      "prerequisites": ["badge-6-feather"],
+      "phase": 6,
+      "automationStatus": "not-started"
+    },
+    {
+      "id": "badge-8-rain",
+      "name": "Rain Badge",
+      "gym": "Sootopolis City Gym",
+      "leader": "Wallace",
+      "type": "Water",
+      "flagId": "0x80E",
+      "prerequisites": ["badge-7-mind"],
+      "phase": 6,
+      "automationStatus": "not-started"
+    }
+  ]
+}
